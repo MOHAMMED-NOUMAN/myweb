@@ -225,7 +225,7 @@ export default function CinematicPreloader({
             <span className="inline-block align-[-0.13em] text-[1.55em] leading-none">
               &ldquo;
             </span>
-            It&apos;s not who you are underneath,
+            It&apos;s not who I am underneath,
           </p>
 
           <p
@@ -236,7 +236,7 @@ export default function CinematicPreloader({
               opacity: 0,
             }}
           >
-            it&apos;s what you do that defines you
+            but what I do that defines me.
             <span className="inline-block align-[-0.13em] text-[1.55em] leading-none">
               &rdquo;
             </span>
