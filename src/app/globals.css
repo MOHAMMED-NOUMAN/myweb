@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090909;
+  --foreground: #f1efed;
+  --muted: #918d8c;
+  --red: #c9162d;
+  --red-bright: #f02a42;
+  --line: rgba(255, 255, 255, 0.13);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-red: var(--red);
+  --color-red-bright: var(--red-bright);
+  --color-line: var(--line);
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-anton);
+  --font-script: var(--font-sacramento);
+}
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button {
+    cursor: none !important;
+  }
+}
