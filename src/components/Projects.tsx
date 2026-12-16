@@ -1,12 +1,13 @@
-
 "use client";
 
 import Image from "next/image";
+import { client } from "@/sanity/lib/client";
+import { PROJECTS_QUERY } from "@/sanity/lib/queries";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { memo, useLayoutEffect, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 type Project = {
   title: string;
@@ -16,82 +17,6 @@ type Project = {
   description: string;
   role: string[];
 };
-
-const projects: Project[] = [
-  {
-    title: "FlowCare",
-    year: 2025,
-    url: "https://flow-care.vercel.app/",
-    src: "/assets/images/Flowcare.png",
-    description:
-      "A menstrual health platform that educates young girls through period tracking, an AI-powered chatbot, community discussions, expert consultations, and symptom analysis.",
-    role: ["UI/UX", "Ideation", "Chatbot Integration"],
-  },
-  {
-    title: "The Cheat School",
-    year: 2025,
-    url: "https://thecheatschool.in/",
-    src: "/assets/images/The cheat school.png",
-    description:
-      "A 90-day career accelerator helping students and freshers build practical skills through hands-on projects, industry tools, soft skills training, and internship opportunities.",
-    role: ["Sanity CMS", "UI", "Blog Automation", "Domain Management"],
-  },
-  {
-    title: "IEEE CIS MJCET",
-    year: 2025,
-    url: "https://www.ieeecismjcet.in/",
-    src: "/assets/images/IEEE CIS.png",
-    description:
-      "The official IEEE Computational Intelligence Society student chapter at MJCET, promoting innovation in AI, machine learning, and intelligent systems through technical initiatives and collaborative projects.",
-    role: [
-      "Domain Management",
-      "UI/UX",
-      "Sanity CMS",
-      "Contact Page Backend",
-    ],
-  },
-  {
-    title: "Peso",
-    year: 2025,
-    url: "https://github.com/ArfanCodes/Peso",
-    src: "/assets/images/peso.png",
-    description:
-      "An AI-powered personal finance app featuring real-time risk scoring, smart spending insights, gamified money habits, and an interactive AI mascot coach.",
-    role: ["UI/UX", "Backend", "Database", "Machine Learning"],
-  },
-  {
-    title: "Emiratiyo Investments",
-    year: 2026,
-    url: "https://emiratiyo.vercel.app/",
-    src: "/assets/images/emiratiyo.png",
-    description:
-      "An internship project focused on real estate market intelligence, data visualization, analytics, and an interactive web experience.",
-    role: [
-      "Data Visualization",
-      "Data Analysis",
-      "UI/UX",
-      "Sanity CMS Integration",
-      "Domain Management",
-    ],
-  },
-  {
-    title: "PlayIQ",
-    year: 2026,
-    url: "https://github.com/meer3305/datanyx",
-    src: "/assets/images/PLAYIQ.png",
-    description:
-      "An interactive sports simulation platform that helps learners understand cricket, football, and kabaddi tactics through customizable scenarios, strategic experimentation, outcome analysis, and progress tracking.",
-    role: [
-      "GSAP",
-      "Three.js",
-      "Konva.js",
-      "D3.js",
-      "3D Simulation",
-      "RAG Pipelines",
-      "AI Chatbot",
-    ],
-  },
-];
 
 function ProjectPreview({ project }: { project: Project }) {
   const frameClassName =
@@ -292,6 +217,25 @@ const AnimatedProjectsHeading = memo(function AnimatedProjectsHeading() {
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    client.fetch<Project[]>(PROJECTS_QUERY, {}, { perspective: "published" })
+      .then((data) => {
+        if (!cancelled) setProjects(data);
+      })
+      .catch((err) => {
+        console.error("Sanity projects fetch failed:", err);
+        if (!cancelled) setError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   const goToProject = (index: number) => {
     if (index < 0 || index >= projects.length || index === activeIndex) {
@@ -374,7 +318,13 @@ export default function Projects() {
           </nav>
 
           {/* Active Project */}
+          {!activeProject && (
+            <p className="relative z-20 px-5 py-8 text-center text-muted lg:absolute lg:inset-x-0 lg:top-1/2">
+              {loading ? "Loading projects..." : error ? "Unable to load projects from Sanity." : "No published projects yet."}
+            </p>
+          )}
           <AnimatePresence mode="wait">
+            {activeProject && (
             <motion.article
               key={activeProject.title}
               aria-label={`${activeProject.title}, ${activeProject.year}`}
@@ -418,6 +368,7 @@ export default function Projects() {
 
               </div>
             </motion.article>
+            )}
           </AnimatePresence>
         </div>
       </section>

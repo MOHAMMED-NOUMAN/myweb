@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Poppins, Sacramento } from "next/font/google";
 import CustomCursor from "@/components/CustomCursor";
+import Chatbot from "@/components/Chatbot";
 import "./globals.css";
 
 const anton = Anton({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="m-0 flex min-h-full flex-col bg-background font-sans text-foreground selection:bg-red selection:text-white">
         <CustomCursor />
         {children}
+        <Chatbot />
       </body>
     </html>
   );
