@@ -378,9 +378,15 @@ export default function Hero() {
 
           {/* Intro text */}
           <div className="relative z-10 order-2 mx-auto w-full max-w-[560px] self-center pb-4 sm:order-2 sm:col-span-1 sm:justify-self-end lg:order-3 lg:col-start-3 lg:row-start-1 lg:self-end lg:pb-[clamp(1rem,3vh,2rem)]">
-            <p className="m-0 mb-0 font-script text-[clamp(24px,2.5vw,34px)] leading-none text-foreground/70 [text-shadow:0_2px_14px_rgba(8,8,8,0.7)]">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="m-0 mb-0 font-script text-[clamp(24px,2.5vw,34px)] leading-none text-foreground/70 [text-shadow:0_2px_14px_rgba(8,8,8,0.7)]"
+            >
               Hello ! I&apos;m
-            </p>
+            </motion.p>
             <h1
               className="m-0 flex flex-col font-display text-[clamp(40px,4.3vw,68px)] leading-[0.95] font-normal tracking-[-0.02em] uppercase max-[1000px]:text-[clamp(42px,6vw,62px)] max-[760px]:text-[clamp(44px,12vw,64px)]"
               id="hero-title"

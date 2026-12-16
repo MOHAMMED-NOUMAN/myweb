@@ -11,7 +11,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  X,
+} from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -38,7 +44,6 @@ export default function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const fillRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -135,33 +140,64 @@ export default function Experience() {
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const heading = headingRef.current;
-    const fill = fillRef.current;
     const nodes = nodeRefs.current.filter(Boolean) as HTMLButtonElement[];
 
-    if (!section || !heading || !fill || !nodes.length) return;
+    if (!section || !heading || !nodes.length) return;
 
     const updateTimeline = (index: number, duration = 0.45) => {
-      const count = experienceItems.length;
-      const progress = count > 1 ? index / (count - 1) : 1;
-      // The track bar spans (count - 1) / count of the width (node centers),
-      // so the fill must scale against that, not a hardcoded 80%.
-      const maxWidth = count > 1 ? ((count - 1) / count) * 100 : 0;
-
-      gsap.killTweensOf([fill, ...nodes]);
-      gsap.to(fill, {
-        width: `${progress * maxWidth}%`,
-        duration,
-        ease: "power2.out",
-      });
+      const targets = nodes.flatMap((node) =>
+        Array.from(
+          node.querySelectorAll<HTMLElement>(
+            "[data-timeline-segment], [data-timeline-number], [data-timeline-indicator]",
+          ),
+        ),
+      );
+      gsap.killTweensOf(targets);
 
       nodes.forEach((node, nodeIndex) => {
-        const active = nodeIndex <= index;
-        gsap.to(node, {
-          backgroundColor: active ? "#ff1e35" : "#171719",
-          scale: active ? 1.12 : 1,
-          duration,
-          ease: "power2.out",
-        });
+        const segment = node.querySelector<HTMLElement>(
+          "[data-timeline-segment]",
+        );
+        const number = node.querySelector<HTMLElement>(
+          "[data-timeline-number]",
+        );
+        const indicator = node.querySelector<HTMLElement>(
+          "[data-timeline-indicator]",
+        );
+        const current = nodeIndex === index;
+        const previous = nodeIndex < index;
+
+        if (segment) {
+          gsap.to(segment, {
+            backgroundColor: current
+              ? "#ff1e35"
+              : previous
+                ? "#8f2635"
+                : "#343434",
+            boxShadow: current
+              ? "0 0 12px rgba(255, 30, 53, 0.35)"
+              : "0 0 0 rgba(255, 30, 53, 0)",
+            duration,
+            ease: "power2.out",
+          });
+        }
+
+        if (number) {
+          gsap.to(number, {
+            color: current ? "#ff1e35" : previous ? "#9a5961" : "#686868",
+            duration,
+            ease: "power2.out",
+          });
+        }
+
+        if (indicator) {
+          gsap.to(indicator, {
+            autoAlpha: current ? 1 : 0,
+            y: current ? 0 : -5,
+            duration,
+            ease: "power2.out",
+          });
+        }
       });
     };
 
@@ -184,8 +220,6 @@ export default function Experience() {
       autoAlpha: 0,
       yPercent: 110,
     });
-    gsap.set(fill, { width: 0 });
-    gsap.set(nodes, { backgroundColor: "#171719", scale: 1 });
 
     let headingAnimation: gsap.core.Tween | undefined;
     const headingTrigger = ScrollTrigger.create({
@@ -648,28 +682,10 @@ export default function Experience() {
             </button>
           </div>
 
-          <div className="relative mx-auto h-14 w-[calc(100%-32px)] max-w-[980px]">
-            <div
-              className="absolute top-1/2 h-3 -translate-y-1/2 bg-[#331214]"
-              style={{
-                left: `${50 / experienceItems.length}%`,
-                right: `${50 / experienceItems.length}%`,
-              }}
-            />
-            <div
-              ref={fillRef}
-              data-experience-fill
-              className="absolute top-1/2 h-3 origin-left bg-red-bright"
-              style={{
-                left: `${50 / experienceItems.length}%`,
-                right: "auto",
-                transformOrigin: "left center",
-                translate: "0 -50%",
-                width: 0,
-              }}
-            />
-            <div
-              className="hidden h-full w-full items-center lg:grid"
+          <div className="mx-auto mt-3 hidden h-[88px] w-[calc(100%-32px)] max-w-[980px] lg:block">
+            <nav
+              aria-label="Experience timeline"
+              className="grid h-full items-start gap-[clamp(8px,1.2vw,18px)]"
               style={{
                 gridTemplateColumns: `repeat(${experienceItems.length}, minmax(0, 1fr))`,
               }}
@@ -681,14 +697,39 @@ export default function Experience() {
                     nodeRefs.current[index] = element;
                   }}
                   type="button"
-                  className="relative z-10 mx-auto size-10 rounded-full border-[5px] border-background shadow-[0_0_0_2px_#ff1e35] sm:size-12 sm:border-[6px] lg:size-14 lg:border-[8px] lg:shadow-[0_0_0_3px_#ff1e35]"
-                  style={{ backgroundColor: "#171719" }}
+                  className="group grid min-w-0 grid-rows-[20px_6px_40px] justify-items-stretch gap-2 rounded-sm bg-transparent p-0 text-left transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-bright"
                   aria-label={`Activate ${experience.title}`}
                   aria-pressed={timelineActiveId === experience.id}
                   onClick={() => goToExperience(index)}
-                />
+                >
+                  <span
+                    data-timeline-number
+                    className="justify-self-center font-mono text-[11px] tracking-[0.2em] text-[#686868] transition-colors duration-300 sm:text-xs"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    data-timeline-segment
+                    className="h-[5px] w-full rounded-[2px] bg-[#343434] transition-transform duration-300 ease-out group-hover:scale-y-125"
+                    aria-hidden="true"
+                  />
+                  <span
+                    data-timeline-indicator
+                    className="invisible flex flex-col items-center gap-0.5 text-red-bright opacity-0"
+                    aria-hidden="true"
+                  >
+                    <ChevronUp
+                      size={16}
+                      strokeWidth={2}
+                      className="shrink-0"
+                    />
+                    <span className="text-[9px] font-medium tracking-[0.28em] uppercase">
+                      Active
+                    </span>
+                  </span>
+                </button>
               ))}
-            </div>
+            </nav>
           </div>
         </motion.div>
       </div>

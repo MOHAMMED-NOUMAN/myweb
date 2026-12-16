@@ -36,7 +36,7 @@ const skillCategories = [
   },
   {
     name: "Others",
-    items: "AI, LLMs, System Design, Problem Solving",
+    items: "AI, LLMs, Problem Solving",
   },
 ] as const;
 
@@ -105,7 +105,7 @@ const commandOutput = (command: string): string[] => {
   if (normalized === "others") {
     return [
       " > Others",
-      "  AI, LLMs, System Design, Problem Solving",
+      "  AI, LLMs, Problem Solving",
     ];
   }
 

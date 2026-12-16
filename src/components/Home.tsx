@@ -151,8 +151,8 @@ export default function Home() {
 
           <a
             className="group relative mt-12 grid h-28 w-28 place-items-center self-start rounded-full text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-bright"
-            href="/assets/resume.pdf"
-            download
+            href="/assets/My%20CV.pdf"
+            download="My CV.pdf"
             aria-label="Download resume PDF"
           >
             <svg
@@ -192,14 +192,21 @@ export default function Home() {
           data-about-description
         >
           <p className="m-0">
-            Hi, I’m Mohammed Nouman, an IT undergraduate at MJCET passionate
+            Hi, I’m Mohammed Nouman, an IT undergraduate at <a href="https://mjcollege.ac.in" target="_blank" rel="noopener noreferrer" className="text-red-bright  hover:no-underline">Muffakham Jah College of Engineering and Technology</a> passionate
             about software development, AI, and building impactful solutions.
           </p>
           <p className="m-0">
-            A 6× Hackathon Winner, with achievements at HackRev 2025, HackForge
-            2025, and Datanyx ’25 and ’26. I bring leadership and organizational
-            experience through active involvement in technical chapters and
-            student-led initiatives.
+            A{" "}
+            <a
+              href="#awards"
+              className="text-red-bright no-underline hover:no-underline"
+            >
+              6X Hackathon Winner
+            </a>
+            , with achievements at HackRev 2025, HackForge 2025, and Datanyx
+            ’25 and ’26. I bring leadership and organizational experience
+            through active involvement in technical chapters and student-led
+            initiatives.
           </p>
           <p className="m-0">
             Currently exploring Full Stack Development, DevOps, and AI while

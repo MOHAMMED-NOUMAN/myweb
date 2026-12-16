@@ -706,7 +706,7 @@ export const knowledgeBase = {
       "https://github.com/MOHAMMED-NOUMAN/",
 
     resume:
-      "https://drive.google.com/file/d/1IRmtdqDDilXFL5kzTiji27-HVSfgxydK/view?usp=drive_link",
+      "/assets/My%20CV.pdf",
 
     portfolio:
       "https://nouman-eight.vercel.app/",

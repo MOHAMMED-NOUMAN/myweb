@@ -192,7 +192,9 @@ export default function Footer() {
                         rel="noreferrer"
                         className="group inline-flex w-fit items-center gap-2 text-xs text-foreground/60 transition-colors hover:text-red-bright"
                       >
-                        <span className="h-px w-3 bg-red-bright transition-all duration-300 group-hover:w-5" />
+                        <span className="relative h-px w-5 shrink-0">
+                          <span className="absolute inset-y-0 left-0 w-3 bg-red-bright transition-[width] duration-300 group-hover:w-5" />
+                        </span>
                         {link.label}
                       </a>
                     ))}

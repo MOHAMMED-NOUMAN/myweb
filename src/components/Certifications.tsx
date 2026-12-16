@@ -70,47 +70,29 @@ export default function Certifications() {
       type: "chars",
       mask: "chars",
     });
-    const headingRect = heading.getBoundingClientRect();
-    let skipInitialEnter =
-      headingRect.top >= 0 && headingRect.top < window.innerHeight;
 
     gsap.set(heading, { visibility: "visible" });
     gsap.set(split.chars, { autoAlpha: 0, yPercent: 110 });
 
-    let animation: gsap.core.Tween | undefined;
-    const animateHeading = () => {
-      animation?.kill();
-      gsap.set(split.chars, { autoAlpha: 0, yPercent: 110 });
-      animation = gsap.to(split.chars, {
-        autoAlpha: 1,
-        yPercent: 0,
-        duration: 0.65,
-        ease: "power3.out",
-        stagger: 0.035,
-        clearProps: "transform,visibility,opacity",
-      });
-    };
-
-    animateHeading();
-
-    const trigger = ScrollTrigger.create({
-      trigger: heading,
-      start: "top 84%",
-      onEnter: () => {
-        if (skipInitialEnter) {
-          skipInitialEnter = false;
-          return;
-        }
-        animateHeading();
+    const animation = gsap.to(split.chars, {
+      autoAlpha: 1,
+      yPercent: 0,
+      duration: 0.65,
+      ease: "power3.out",
+      stagger: 0.035,
+      clearProps: "transform,visibility,opacity",
+      scrollTrigger: {
+        trigger: heading,
+        start: "top 84%",
+        once: true,
       },
-      onEnterBack: animateHeading,
     });
 
     ScrollTrigger.refresh();
 
     return () => {
-      trigger.kill();
-      animation?.kill();
+      animation.scrollTrigger?.kill();
+      animation.kill();
       split.revert();
     };
   }, []);
@@ -201,7 +183,7 @@ export default function Certifications() {
           </header>
 
           {/* Stage -> Ring -> Cards */}
-          <div className="certification-stage">
+          <div className="certification-stage mask-b-from-65% mask-b-to-100%">
             <div
               className={`certification-ring${paused ? " is-paused" : ""}`}
               aria-label="Rotating certification cards"
@@ -252,7 +234,6 @@ export default function Certifications() {
             </div>
           </div>
         </motion.div>
-
         <style>{`
           /* ---------- Stage: sets all sizes in one place ---------- */
           .certification-stage {

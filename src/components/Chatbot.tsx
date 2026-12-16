@@ -421,11 +421,15 @@ export default function Chatbot() {
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
         initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.45, delay: 0.35 }}
+        animate={{ opacity: 1, scale: 1, y: [0, -4, 0] }}
+        transition={{
+          opacity: { duration: 0.45, delay: 0.35 },
+          scale: { duration: 0.45, delay: 0.35 },
+          y: { duration: 2.2, repeat: Infinity, ease: "easeInOut" },
+        }}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.96 }}
-        className="group fixed right-5 bottom-5 z-[90] grid h-[64px] w-[64px] place-items-center overflow-hidden rounded-full border border-[#ed2a40] bg-[#090909] shadow-[0_8px_24px_rgba(0,0,0,.55),0_0_16px_rgba(201,22,45,.12)] transition-colors hover:bg-[#ed2a40] max-[520px]:right-3 max-[520px]:bottom-3"
+        className="group fixed right-5 bottom-5 z-[90] grid h-[64px] w-[64px] place-items-center overflow-hidden rounded-full border border-[#ed2a40] bg-[#ed2a40] shadow-[0_8px_24px_rgba(0,0,0,.55),0_0_16px_rgba(201,22,45,.12)] transition-colors hover:bg-[#090909] max-[520px]:right-3 max-[520px]:bottom-3"
       >
         <AnimatePresence mode="wait" initial={false}>
           {isOpen ? (
@@ -436,7 +440,7 @@ export default function Chatbot() {
               exit={{ opacity: 0, rotate: 45 }}
               className="grid h-full w-full place-items-center"
             >
-              <X className="h-6 w-6 text-[#ed2a40] group-hover:text-black" />
+              <X className="h-6 w-6 text-black transition-colors duration-300 group-hover:text-[#ed2a40]" />
             </motion.span>
           ) : (
             <motion.span
@@ -447,14 +451,14 @@ export default function Chatbot() {
               className="relative h-full w-full"
             >
               <Image
-                src="/assets/images/red bat.png"
+                src="/assets/images/black bat.png"
                 alt=""
                 fill
                 sizes="64px"
                 className="object-contain p-3 transition-opacity duration-300 group-hover:opacity-0"
               />
               <Image
-                src="/assets/images/black bat.png"
+                src="/assets/images/red bat.png"
                 alt=""
                 fill
                 sizes="64px"
